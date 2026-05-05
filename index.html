@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMS Pro | Order Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">OMS PRO</div>
+        <ul class="nav-links">
+            <li class="nav-item active" data-page="dashboard">📊 Dashboard</li>
+            <li class="nav-item" data-page="orders">➕ New Order</li>
+            <li class="nav-item" data-page="history">📜 History</li>
+        </ul>
+        <button id="theme-toggle">🌓 Toggle Theme</button>
+    </nav>
+
+    <main class="content">
+        <!-- PAGE: DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <header>
+                <h1>Overview</h1>
+                <p>Welcome back, Admin.</p>
+            </header>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p id="total-orders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p>$<span id="total-revenue">0</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: NEW ORDER -->
+        <section id="orders" class="page">
+            <h1>Create New Order</h1>
+            <div class="card order-form">
+                <div class="input-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="custName" placeholder="Enter customer name">
+                </div>
+                <div class="input-group">
+                    <label>Select Product</label>
+                    <select id="prodSelect">
+                        <option value="1200">MacBook Pro - $1,200</option>
+                        <option value="800">iPhone 15 - $800</option>
+                        <option value="150">AirPods Pro - $150</option>
+                        <option value="50">Leather Case - $50</option>
+                    </select>
+                </div>
+                <button id="addOrderBtn">✅ Submit Order</button>
+            </div>
+        </section>
+
+        <!-- PAGE: HISTORY -->
+        <section id="history" class="page">
+            <div class="history-header">
+                <h1>Order History</h1>
+                <div class="actions">
+                    <input type="text" id="searchOrder" placeholder="Search customer...">
+                    <button onclick="exportToCSV()" class="btn-secondary">📥 Export CSV</button>
+                </div>
+            </div>
+            <div class="card">
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody><!-- Dynamic Rows --></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

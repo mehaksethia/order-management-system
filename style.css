@@ -1,0 +1,54 @@
+:root {
+    --bg: #f3f4f6;
+    --sidebar: #1e293b;
+    --card: #ffffff;
+    --text: #1e293b;
+    --primary: #3b82f6;
+    --border: #e5e7eb;
+}
+
+body.dark-mode {
+    --bg: #0f172a;
+    --sidebar: #020617;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --border: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { display: flex; height: 100vh; background-color: var(--bg); color: var(--text); transition: background 0.3s; }
+
+/* Sidebar */
+.sidebar { width: 260px; background: var(--sidebar); color: white; padding: 30px 20px; display: flex; flex-direction: column; }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 50px; color: var(--primary); }
+.nav-links { list-style: none; flex-grow: 1; }
+.nav-item { padding: 15px; cursor: pointer; border-radius: 10px; margin-bottom: 8px; transition: 0.2s; }
+.nav-item:hover, .nav-item.active { background: var(--primary); color: white; }
+
+/* Content Area */
+.content { flex: 1; padding: 40px; overflow-y: auto; }
+.page { display: none; }
+.page.active { display: block; animation: slideUp 0.4s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards & Stats */
+.card { background: var(--card); padding: 25px; border-radius: 15px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-top: 20px; }
+.stat-card { background: var(--card); padding: 30px; border-radius: 15px; border-left: 5px solid var(--primary); }
+.stat-card h3 { font-size: 0.9rem; color: #64748b; text-transform: uppercase; }
+.stat-card p { font-size: 2.2rem; font-weight: 700; margin-top: 5px; }
+
+/* Inputs & Table */
+.input-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+input, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+button { padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: 0.2s; }
+#addOrderBtn { background: var(--primary); color: white; width: 100%; }
+.btn-secondary { background: #10b981; color: white; }
+#theme-toggle { background: transparent; border: 1px solid #475569; color: white; margin-top: 20px; }
+
+.history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.actions { display: flex; gap: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.del-btn { color: #ef4444; background: transparent; }
